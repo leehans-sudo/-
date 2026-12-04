@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>투어링크 · 파트너 QR 만들기 (내부용)</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .tool{max-width:1080px;margin:0 auto;padding:20px 16px}
+    .tool label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+    .tool input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+    .help{font-size:13px;color:var(--muted);margin:6px 0 18px}
+    .qr-grid{display:grid;gap:14px}
+    .qr-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .qr-top{background:var(--deep);color:var(--on-dark);padding:14px 16px;display:flex;align-items:center;gap:8px;font-weight:800}
+    .qr-top .dot{width:10px;height:10px;border-radius:50%;background:var(--sun)}
+    .qr-body{display:flex;gap:14px;padding:16px;align-items:center}
+    .qr-img{flex:0 0 132px;height:132px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+    .qr-img svg{width:100%;height:100%}
+    .qr-info b{display:block;font-size:16px}
+    .qr-info small{color:var(--muted);display:block}
+    .qr-info code{font-size:11px;word-break:break-all;color:var(--mint-d)}
+    .qr-msg{padding:0 16px 12px;font-size:13px}
+    .qr-actions{display:flex;gap:8px;padding:0 16px 16px}
+    .qr-actions .btn{min-height:40px;font-size:14px;flex:1}
+    @media(min-width:720px){.qr-grid{grid-template-columns:1fr 1fr}}
+    @media print{.topbar,.tool>label,.tool>input,.help,.qr-actions{display:none}.qr-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><span class="brand"><span class="dot"></span>파트너 QR 만들기 (내부용)</span>
+    <button class="lang-btn" onclick="window.print()">🖨 인쇄</button></header>
+  <div class="tool">
+    <label for="base">사이트 주소 (배포 후 실제 주소로 바꾸세요)</label>
+    <input id="base" type="url" placeholder="https://example.com/">
+    <p class="help">비워 두면 현재 열린 주소를 기준으로 만듭니다. 업체 목록은 <code>data/site-data.js</code>의 partners 에서 읽습니다.
+      QR 링크 형식: <code>주소/index.html?p=업체코드</code>. 실제 배포 주소는 아직 확정되지 않았습니다.</p>
+    <div class="qr-grid" id="grid"></div>
+  </div>
+  <script src="i18n/strings.js"></script>
+  <script src="data/site-data.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script>
+  (function(){
+    var D = window.TL_DATA, input = document.getElementById("base"), grid = document.getElementById("grid");
+    var msg = { ko:"스캔하고 내 언어로 주변 관광을 확인하세요", en:"Scan to explore nearby in your language" };
+    function base(){
+      var v = input.value.trim();
+      if (v) return v.replace(/index\.html.*$/,"").replace(/\/?$/,"/");
+      return location.href.replace(/[^\/]*([?#].*)?$/,"");
+    }
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    function render(){
+      var b = base();
+      grid.innerHTML = Object.keys(D.partners).map(function(code){
+        var p = D.partners[code], url = b + "index.html?p=" + encodeURIComponent(code);
+        var qr = qrcode(0,"M"); qr.addData(url); qr.make();
+        var svg = qr.createSvgTag({cellSize:4, margin:2, scalable:true});
+        return '<article class="qr-card" data-code="'+esc(code)+'"><div class="qr-top"><span class="dot"></span>TourLink Jeju · ONE QR</div>'+
+          '<div class="qr-body"><div class="qr-img">'+svg+'</div><div class="qr-info"><b>'+esc(p.name.ko)+'</b><small>'+esc(p.name.en)+'</small>'+
+          '<small>설치 위치: '+esc(p.qrSpot.ko)+'</small><code>'+esc(url)+'</code></div></div>'+
+          '<div class="qr-msg">'+esc(msg.ko)+'<br><small>'+esc(msg.en)+'</small></div>'+
+          '<div class="qr-actions"><button class="btn btn-ghost" data-dl="svg">SVG 저장</button><button class="btn btn-primary" data-dl="png">PNG 저장</button></div></article>';
+      }).join("");
+    }
+    grid.addEventListener("click", function(e){
+      var btn = e.target.closest("[data-dl]"); if(!btn) return;
+      var cardEl = btn.closest(".qr-card"), code = cardEl.getAttribute("data-code");
+      var svg = cardEl.querySelector("svg"); svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+      var src = new XMLSerializer().serializeToString(svg);
+      if (btn.getAttribute("data-dl") === "svg") return save(new Blob([src],{type:"image/svg+xml"}), "tourlink-"+code+".svg");
+      var img = new Image(); img.onload = function(){
+        var c = document.createElement("canvas"); c.width = c.height = 1024;
+        var x = c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,1024,1024); x.drawImage(img,0,0,1024,1024);
+        c.toBlob(function(bl){ save(bl, "tourlink-"+code+".png"); });
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+    });
+    function save(blob, name){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000); }
+    input.addEventListener("input", render);
+    render();
+  })();
+  </script>
+</body>
+</html>

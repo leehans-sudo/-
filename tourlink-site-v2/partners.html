@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16313a">
+  <title>투어링크 제주 · 제휴 업체 안내</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .b2b h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+    .b2b .lead{color:var(--muted);margin:0 0 16px}
+    .two{display:grid;gap:12px}
+    .box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .box h3{margin:0 0 6px;font-size:16px}
+    .box p{margin:0;font-size:14px;color:var(--muted)}
+    .stat{font-size:34px;font-weight:900;color:var(--sun);letter-spacing:-.02em}
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:14px}
+    th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    th{background:var(--deep);color:var(--on-dark);font-weight:700}
+    .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:f}
+    .flow div{background:var(--deep);color:var(--on-dark);border-radius:var(--radius-s);padding:12px;font-size:14px}
+    .flow div::before{counter-increment:f;content:counter(f,decimal-leading-zero);display:block;color:var(--mint);font-weight:900;font-size:12px}
+    .flow div.hl{background:var(--mint)}
+    .flow div.hl::before{color:#fff}
+    .fine{font-size:12px;color:var(--muted);margin-top:10px}
+    .dark{background:var(--deep);color:var(--on-dark)}
+    .dark .lead,.dark .fine{color:var(--on-dark-muted)}
+    @media(min-width:720px){.two{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body class="b2b">
+  <header class="topbar"><a class="brand" href="index.html"><span class="dot"></span>투어링크 제주 · 제휴</a>
+    <a class="lang-btn" href="index.html">관광객 화면 보기</a></header>
+
+  <section class="hero">
+    <div class="eyebrow">HOTEL · PARK · DINING · ONE QR COURSE</div>
+    <h1>참여하는 모든 업체가 지역 관광의 판매 접점이 됩니다</h1>
+    <p>호텔·공원·식당·체험장이 QR 하나로 서로의 상품을 추천하고, 외국인 개별여행객을 다음 장소와 예약으로 연결합니다.</p>
+  </section>
+
+  <main>
+    <section class="section dark" style="border-radius:0">
+      <div class="two">
+        <div><div class="stat">1,894만</div><p class="lead">2025년 방한 외래객</p></div>
+        <div><div class="stat">80.1%</div><p class="lead">외래관광객 개별여행 비중</p></div>
+      </div>
+      <p class="fine">두 수치는 제안서(QR.pdf)에 인용된 수치이며 서로 다른 자료의 집계입니다. 제주만의 통계가 아니고, 원출처 링크는 게시 전 재확인이 필요합니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>관광객의 불편, 업체의 한계</h2>
+      <div class="two">
+        <div class="box"><h3>시설마다 따로 찾는 여행 정보</h3><p>운영시간, 가격, 위치, 이동 방법, 예약 절차를 시설마다 검색해야 하고 언어 장벽까지 겹칩니다.</p></div>
+        <div class="box"><h3>주변 상품을 팔 수단이 부족</h3><p>가까운 곳에 매력적인 상품이 있어도 외국인에게 다국어로 안내하고 예약까지 잇는 공통 수단이 없습니다.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>호텔, 공원, 식당, 체험장이 서로 추천합니다</h2>
+      <div class="two">
+        <div class="box"><h3>🏨 호텔</h3><p>투숙객에게 가까운 공원 입장권, 전시, 체험, 지역 식당을 안내</p></div>
+        <div class="box"><h3>🌋 공원</h3><p>관람을 마친 방문객에게 주변 식당, 카페, 숙소를 소개</p></div>
+        <div class="box"><h3>🍲 식당</h3><p>식사 전후로 들르기 좋은 공원, 공연, 전시를 추천</p></div>
+        <div class="box"><h3>🖼️ 전시장·체험장</h3><p>관람·체험 전후로 이어지는 식당, 숙소, 연계 코스를 연결</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>참여업체마다 QR과 구분 가능한 링크</h2>
+      <p class="lead">업체별 코드(예: <code>?p=HTL-001</code>)로 어느 QR에서 손님이 왔는지 구분합니다.</p>
+      <table>
+        <thead><tr><th>참여업체 유형</th><th>QR 배치 위치</th></tr></thead>
+        <tbody>
+          <tr><td>호텔·리조트</td><td>프런트, 객실, 엘리베이터</td></tr>
+          <tr><td>공원·관광지</td><td>매표소, 안내판, 출구</td></tr>
+          <tr><td>식당·카페</td><td>테이블, 계산대</td></tr>
+          <tr><td>전시장·공연장</td><td>입구, 안내 데스크</td></tr>
+          <tr><td>체험장</td><td>접수처, 체험 종료 지점</td></tr>
+          <tr><td>여행사·안내소</td><td>안내 책자, 상담 창구</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>소개한 업체와 이용 확인 후 정산</h2>
+      <div class="flow"><div>호텔 QR 스캔</div><div>공원 상품 예약</div><div>실제 이용 확인</div><div class="hl">소개 수수료 정산<br><small>(합의 조건 적용)</small></div></div>
+      <div class="box" style="margin-top:12px"><h3>사전 협의 항목</h3>
+        <p>상품 가격 및 판매 채널 · 수수료율과 지급 대상 · 실제 이용 확인 방법 · 취소·환불 및 정산 주기 · 고객 문의 담당 및 개인정보 범위</p></div>
+      <p class="fine">수수료율과 정산 자동화 여부는 미정이며, 예약 시스템 연결 가능성을 확인한 뒤 결정합니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>제주 시범사업: 공원 한 곳과 주변 파트너로 작게 시작</h2>
+      <div class="flow">
+        <div>시설·상품 선정<br><small>공원 1곳 + 주변 호텔·식당·체험장</small></div>
+        <div>페이지·QR 구성<br><small>상품 정리, 번역, 파트너별 QR</small></div>
+        <div>현장 운영<br><small>프런트·객실·공원 입구 QR 배치</small></div>
+        <div>결과 확인<br><small>유입·예약·이용·의견 → 확대 결정</small></div>
+      </div>
+      <p class="fine">예시 시범 기간 약 8주. 참여 시설과 현장 여건에 따라 조정합니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>참여 문의</h2>
+      <div class="box">
+        <p>제휴 문의 창구(이메일·카카오톡 채널·전화)는 아직 확정되지 않았습니다. 확정 후 이 자리에 넣습니다.</p>
+        <!-- TODO(ChatGPT): 대표가 확정한 공개 연락처만 넣을 것. 개인 연락처·비밀번호 금지 -->
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p>© TourLink · 본 페이지의 조건은 협의 전 안내용이며 계약 조건이 아닙니다.</p></footer>
+</body>
+</html>
