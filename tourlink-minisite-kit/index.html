@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>투어링크 미니사이트 키트</title>
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <style>
+    .hero{background:var(--brand);color:#fff;padding:28px 20px}
+    .hero h1{margin:0 0 6px;font-size:24px}.hero p{margin:0;opacity:.9}
+    .box{max-width:1080px;margin:0 auto;padding:16px}
+    .grid{display:grid;gap:12px}
+    .card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px;display:flex;gap:12px;align-items:center;text-decoration:none}
+    .card .q{flex:0 0 96px;height:96px}.card .q svg{width:100%;height:100%}
+    .card b{display:block}.card small{color:var(--muted);display:block}
+    .cta{display:block;background:#fff;border:2px dashed var(--brand);color:var(--brand);border-radius:16px;padding:18px;text-align:center;font-weight:800;text-decoration:none;margin-bottom:16px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  </style>
+</head>
+<body>
+  <section class="hero"><h1>투어링크 QR 미니사이트 키트</h1>
+    <p>업체가 QR을 만들면 업종에 맞는 외국인용 작은 웹사이트가 자동으로 생깁니다. 아래는 예시 업체 7곳의 QR입니다. 휴대폰 카메라로 찍거나 카드를 눌러 보세요.</p></section>
+  <div class="box">
+    <a class="cta" href="builder.html">＋ 새 업체 QR 만들기 (미니사이트 자동 생성)</a>
+    <div class="grid" id="grid"></div>
+    <p style="font-size:13px;color:var(--muted)">※ 전부 예시 데이터입니다. 이 화면의 QR은 현재 열린 주소를 가리키므로 PC 파일로 열었을 때는 휴대폰 스캔이 되지 않습니다(배포 후 동작).</p>
+  </div>
+  <script src="i18n/strings.js"></script>
+  <script src="modules/modules.js"></script>
+  <script src="data/demo.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script>
+    (function(){
+      var TL = window.TL, D = TL.Store.data(), base = location.href.replace(/[^\/]*([?#].*)?$/,"");
+      TL.lang = "ko";
+      document.getElementById("grid").innerHTML = D.qrcodes.map(function(q){
+        var p = D.partners.filter(function(x){return x.id===q.partnerId;})[0], m = TL.module(p.category);
+        var u = base + "m.html?b=" + encodeURIComponent(q.slug), qr = qrcode(0,"M"); qr.addData(u); qr.make();
+        return '<a class="card" href="m.html?b='+encodeURIComponent(q.slug)+'"><div class="q">'+qr.createSvgTag({cellSize:3,margin:1,scalable:true})+'</div><div><b>'+
+          TL.esc(m.icon+" "+TL.L(p.name))+'</b><small>'+TL.esc(m.label.ko)+' · 설치: '+TL.esc(TL.L(q.spot))+'</small><small>/b/'+TL.esc(q.slug)+'</small>'+(p.draft?'<small>임시 저장본</small>':'')+'</div></a>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
