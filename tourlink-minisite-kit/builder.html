@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>투어링크 · QR 만들기 → 미니사이트 자동 생성</title>
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <style>
+    body{background:#eef2f8}
+    .top{background:var(--brand);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .top b{font-size:16px}.top a{color:#fff;font-size:13px}
+    .layout{display:grid;gap:18px;max-width:1180px;margin:0 auto;padding:16px}
+    .step{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+    .step h2{font-size:16px;margin:0 0 4px}.step h2 span{color:var(--brand);margin-right:6px}
+    .step .desc{font-size:13px;color:var(--muted);margin:0 0 12px}
+    .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .cats button{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;font-weight:700}
+    .cats button[aria-pressed="true"]{border-color:var(--brand);background:#eaf0ff}
+    .cats button span{font-size:22px}
+    .row{margin-bottom:12px}
+    .row>label{display:block;font-weight:700;font-size:13.5px;margin-bottom:4px}
+    .pair{display:grid;grid-template-columns:1fr;gap:6px}
+    .pair div{position:relative}
+    .pair i{position:absolute;right:8px;top:8px;font-style:normal;font-size:11px;color:var(--muted);background:#fff;padding:0 4px}
+    input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+    textarea{min-height:70px;resize:vertical}
+    .prods label{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .prods input{width:auto;margin-top:4px}
+    .st{font-size:11.5px;padding:2px 8px;border-radius:999px;margin-left:4px;white-space:nowrap}
+    .st.ok{background:#e1f5e8;color:#1d6b3a}.st.no{background:#fff1d6;color:#7a5400}
+    .qrbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .qrbox .q{width:150px;height:150px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+    .qrbox .q svg{width:100%;height:100%}
+    .qrbox code{font-size:12px;word-break:break-all;color:var(--brand-d)}
+    .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btns .btn{margin:0;--c:var(--brand)}
+    .phone{position:sticky;top:16px;align-self:start}
+    .phone-frame{width:390px;max-width:100%;height:760px;margin:0 auto;border:10px solid #14243b;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+    .phone-frame iframe{width:100%;height:100%;border:0}
+    .phone p{text-align:center;font-size:12.5px;color:var(--muted)}
+    @media(min-width:960px){.layout{grid-template-columns:1fr 410px}.pair{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="top"><b>QR 만들기 → 업체 미니사이트 자동 생성</b><a href="index.html">키트 홈</a></div>
+  <div class="layout">
+    <div id="form"></div>
+    <aside class="phone"><div class="phone-frame"><iframe id="preview" title="미니사이트 미리보기"></iframe></div>
+      <p>입력하는 즉시 외국인이 QR로 보게 될 화면이 갱신됩니다. (이 기기에만 임시 저장)</p></aside>
+  </div>
+
+  <script src="i18n/strings.js"></script>
+  <script src="modules/modules.js"></script>
+  <script src="data/demo.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script>
+  (function(){
+    "use strict";
+    var TL = window.TL, M = window.TL_MODULES, esc = TL.esc;
+    TL.lang = "ko";
+    var state = load() || { category: "hotel", basic: {}, f: {}, display: [] };
+    var form = document.getElementById("form"), frame = document.getElementById("preview");
+
+    function load(){ try { return JSON.parse(localStorage.getItem("tl_builder") || "null"); } catch(e){ return null; } }
+    function slugify(s){ return (s||"").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").slice(0,40); }
+    function slug(){ return state.basic.slug || slugify(state.basic.name_en) || "new-partner"; }
+
+    function pair(key, label, type, ph){
+      var tag = function(lang){
+        var v = esc(state[key.split(".")[0]][key.split(".")[1] + "_" + lang] || "");
+        var attr = 'data-k="'+key+'" data-l="'+lang+'" placeholder="'+(lang==="ko"?esc(ph||""):"English")+'"';
+        return type === "input" ? '<input '+attr+' value="'+v+'">' : '<textarea '+attr+'>'+v+'</textarea>';
+      };
+      return '<div class="row"><label>'+esc(label)+'</label><div class="pair"><div>'+tag("ko")+'<i>KO</i></div><div>'+tag("en")+'<i>EN</i></div></div></div>';
+    }
+    function single(key, label, ph, type){
+      var v = esc(state.basic[key] || "");
+      return '<div class="row"><label>'+esc(label)+'</label><input data-s="'+key+'" type="'+(type||"text")+'" value="'+v+'" placeholder="'+esc(ph||"")+'"></div>';
+    }
+
+    function draw(){
+      var mod = M[state.category];
+      var html = '<section class="step"><h2><span>1</span>업종 선택</h2><p class="desc">업종에 따라 미니사이트 구성과 입력 항목이 자동으로 바뀝니다.</p><div class="cats">' +
+        Object.keys(M).map(function(k){ return '<button data-cat="'+k+'" aria-pressed="'+(k===state.category)+'"><span>'+M[k].icon+'</span>'+esc(M[k].label.ko)+'</button>'; }).join("") + '</div></section>';
+
+      html += '<section class="step"><h2><span>2</span>기본 정보</h2><p class="desc">한국어(KO)와 영어(EN)를 넣으면 나머지 언어는 번역 단계에서 채웁니다. 비밀번호·개인 연락처는 넣지 마세요.</p>' +
+        pair("basic.name","업체명","input","예: 오션 호텔") + pair("basic.tagline","한 줄 소개","input","예: 공항 20분 바다 앞 호텔") +
+        pair("basic.address","주소","input","") + pair("basic.spot","QR 설치 위치","input","예: 프런트") +
+        '<div class="row"><label>역할</label><select data-s="role"><option value="both">공급+판매 (겸용)</option><option value="supplier">공급 (내 상품을 남이 팔게)</option><option value="seller">판매 (남의 상품을 내 QR에서 소개)</option></select></div>' +
+        single("mapUrl","지도 링크 (구글·네이버·카카오 지도 공유 주소)","https://") + single("phone","공개 대표번호","+82-64-000-0000","tel") +
+        single("website","웹사이트·공식 예약 링크","https://") + single("slug","QR 주소 이름 (영문, 자동 생성)", slug()) + '</section>';
+
+      html += '<section class="step"><h2><span>3</span>'+esc(mod.icon+" "+mod.label.ko)+' 전용 정보</h2><p class="desc">목록은 한 줄에 하나, 표는 "항목 | 값 | 메모" 형식으로 적습니다.</p>' +
+        mod.fields.map(function(f){ return pair("f."+f.key, f.label.ko, f.type==="text"?"input":"textarea", f.placeholder); }).join("") + '</section>';
+
+      var D = TL.Store.data();
+      html += '<section class="step"><h2><span>4</span>내 QR에 소개할 상품</h2><p class="desc">다른 업체 상품은 그 공급자가 승인해야 미니사이트에 보입니다. 신규 업체는 승인 전이라 체크해도 숨겨집니다.</p><div class="prods">' +
+        D.products.map(function(p){
+          var sup = D.partners.filter(function(x){return x.id===p.supplierId;})[0];
+          return '<label><input type="checkbox" data-pr="'+p.id+'"'+(state.display.indexOf(p.id)>-1?" checked":"")+'><span>'+esc(p.emoji+" "+p.name.ko)+' <small>· 운영 '+esc(sup?sup.name.ko:"-")+'</small><span class="st no">승인 요청 필요 → 미노출</span></span></label>';
+        }).join("") + '</div></section>';
+
+      html += '<section class="step"><h2><span>5</span>QR 발급</h2><p class="desc">QR 안의 주소는 고정됩니다. 나중에 내용이 바뀌어도 인쇄한 QR을 다시 만들 필요가 없습니다.</p>' +
+        '<div class="row"><label>사이트 주소 (배포 주소가 정해지면 입력)</label><input data-s="base" value="'+esc(state.basic.base||"")+'" placeholder="비우면 현재 주소 기준 (시안용)"></div>' +
+        '<div class="qrbox"><div class="q" id="qr"></div><div><b id="qrName"></b><br><code id="qrUrl"></code></div></div>' +
+        '<div class="btns"><button class="btn primary" id="dlPng">PNG 저장</button><button class="btn ghost" id="dlSvg">SVG 저장</button><button class="btn ghost" id="dlJson">데이터(JSON) 내보내기</button><a class="btn ghost" id="openMs" target="_blank">새 창에서 보기</a></div></section>';
+      form.innerHTML = html;
+      form.querySelector('[data-s="role"]').value = state.basic.role || "both";
+      refresh();
+    }
+
+    function build(){
+      var b = state.basic, mod = M[state.category], f = {};
+      function ml(o, k){ var r = {}; if (o[k+"_ko"]) r.ko = o[k+"_ko"]; if (o[k+"_en"]) r.en = o[k+"_en"]; return r; }
+      mod.fields.forEach(function(x){ f[x.key] = x.key === "inquiryChannel" ? (state.f[x.key+"_en"] || state.f[x.key+"_ko"] || "") : ml(state.f, x.key); });
+      var s = slug();
+      return {
+        partner: { id: "draft-"+s, category: state.category, role: b.role || "both",
+          name: Object.keys(ml(b,"name")).length ? ml(b,"name") : { ko: "새 업체", en: "New partner" },
+          tagline: ml(b,"tagline"), address: ml(b,"address"), mapUrl: b.mapUrl||"", phone: b.phone||"", website: b.website||"", f: f },
+        qr: { slug: s, partnerId: "draft-"+s, spot: ml(b,"spot") },
+        display: state.display.slice()
+      };
+    }
+    function url(){
+      var base = (state.basic.base||"").trim();
+      base = base ? base.replace(/\/?$/,"/") : location.href.replace(/[^\/]*([?#].*)?$/,"");
+      return base + "m.html?b=" + encodeURIComponent(slug());
+    }
+    var tmr;
+    function refresh(){
+      localStorage.setItem("tl_builder", JSON.stringify(state));
+      var d = build(); TL.Store.saveDraft(d);
+      var u = url(), q = qrcode(0,"M"); q.addData(u); q.make();
+      document.getElementById("qr").innerHTML = q.createSvgTag({cellSize:4, margin:2, scalable:true});
+      document.getElementById("qrUrl").textContent = u;
+      document.getElementById("qrName").textContent = (d.partner.name.ko || d.partner.name.en) + " · " + (M[state.category].label.ko);
+      document.getElementById("openMs").href = "m.html?b=" + encodeURIComponent(slug());
+      clearTimeout(tmr); tmr = setTimeout(function(){ frame.src = "m.html?lang=ko&b=" + encodeURIComponent(slug()) + "&r=" + Date.now(); }, 250);
+    }
+
+    form.addEventListener("input", function(e){
+      var el = e.target;
+      if (el.dataset.k){ var p = el.dataset.k.split("."); state[p[0]][p[1]+"_"+el.dataset.l] = el.value; }
+      else if (el.dataset.s){ state.basic[el.dataset.s] = el.value; }
+      else if (el.dataset.pr){ var i = state.display.indexOf(el.dataset.pr); if (el.checked && i<0) state.display.push(el.dataset.pr); if (!el.checked && i>-1) state.display.splice(i,1); }
+      refresh();
+    });
+    form.addEventListener("change", function(e){ if (e.target.dataset.s === "role"){ state.basic.role = e.target.value; refresh(); } });
+    form.addEventListener("click", function(e){
+      var c = e.target.closest("[data-cat]"); if (c){ state.category = c.dataset.cat; state.f = {}; draw(); return; }
+      if (e.target.id === "dlSvg" || e.target.id === "dlPng"){
+        var svg = document.querySelector("#qr svg"); svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        var src = new XMLSerializer().serializeToString(svg);
+        if (e.target.id === "dlSvg") return save(new Blob([src],{type:"image/svg+xml"}), "tourlink-"+slug()+".svg");
+        var img = new Image(); img.onload = function(){ var cv=document.createElement("canvas"); cv.width=cv.height=1200; var x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,1200,1200); x.drawImage(img,0,0,1200,1200); cv.toBlob(function(b){ save(b,"tourlink-"+slug()+".png"); }); };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); return;
+      }
+      if (e.target.id === "dlJson") save(new Blob([JSON.stringify(build(),null,2)],{type:"application/json"}), "tourlink-"+slug()+".json");
+    });
+    function save(blob,name){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000); }
+    draw();
+  })();
+  </script>
+</body>
+</html>

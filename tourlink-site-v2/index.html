@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16313a">
+  <title>투어링크 제주 · 하나의 QR로 잇는 제주 관광 코스</title>
+  <meta name="description" content="QR 하나로 제주 주변 관광지·식당·체험을 내 언어로 보고 바로 예약하세요.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- 관광객용 QR 랜딩. 내용은 assets/js/app.js 가 data/site-data.js + i18n/strings.js 를 읽어 그립니다. -->
+  <div id="app" aria-live="polite"><noscript>JavaScript를 켜 주세요. / Please enable JavaScript.</noscript></div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="langSheetTitle">
+    <h2 id="langSheetTitle">언어를 선택하세요</h2>
+    <div class="lang-grid"></div>
+  </div>
+
+  <script src="i18n/strings.js"></script>
+  <script src="data/site-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

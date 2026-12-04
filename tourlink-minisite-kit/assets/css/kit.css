@@ -1,0 +1,100 @@
+/* TourLink 미니사이트 키트 — 공통 스타일 (모바일 우선)
+ * --brand : 투어링크 본 사이트 색 (기존 사이트가 파란색 QR 소개 화면이라 파랑 계열로 둠. 실제 색상값은 기존 소스와 대조 필요)
+ * --c     : 업종 색 (modules.js 의 color 가 자동으로 들어감)
+ */
+:root{--brand:#2457c5;--brand-d:#183f94;--c:#2457c5;--ink:#14243b;--muted:#5f6f84;--line:#e2e8f0;--bg:#f4f7fb;--card:#fff;
+  --r:16px;--sh:0 4px 18px rgba(20,36,59,.08);
+  --font:"Pretendard","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;background:var(--bg);min-height:100vh}
+
+.band{font-size:12.5px;padding:7px 16px}
+.band.warn{background:#fff5d1;color:#6b5200}
+.band.info{background:#e6efff;color:#1c3f8a}
+
+/* 히어로 */
+.ms-hero{color:#fff;padding:16px 18px 26px;background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 45%,#0d1a2e))}
+.ms-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ms-cat{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+.ms-lang{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.ms-hero h1{font-size:26px;line-height:1.25;margin:18px 0 6px;letter-spacing:-.02em}
+.ms-hero p{margin:0;opacity:.9}
+.ms-spot{display:inline-block;margin-top:12px;font-size:12.5px;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:8px}
+
+/* 빠른 버튼 */
+.ms-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-14px 14px 0;position:relative}
+.ms-act{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:14px;box-shadow:var(--sh);padding:10px 4px;font-size:12px;font-weight:700;text-decoration:none;color:var(--ink)}
+.ms-act span{font-size:20px}
+.ms-act.off{opacity:.4}
+
+/* 섹션 */
+.ms-sec{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:14px;padding:16px}
+.ms-sec h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.ms-sec h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c)}
+.ms-sec h3{font-size:14px;margin:16px 0 6px;color:var(--muted)}
+.ms-sub{margin:-4px 0 10px;color:var(--muted);font-size:13px}
+.ms-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-facts div{background:var(--bg);border-radius:12px;padding:9px 11px}
+.ms-facts small{display:block;color:var(--muted);font-size:11.5px}
+.ms-facts b{font-size:14.5px}
+.ms-list{margin:0;padding-left:18px}
+.ms-list li{margin:2px 0}
+.ms-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ms-tags span{background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);font-size:13px;padding:4px 10px;border-radius:999px;font-weight:600}
+.ms-note{margin:0;font-size:14.5px}
+.ms-table{width:100%;border-collapse:collapse;font-size:14px}
+.ms-table th,.ms-table td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ms-table th{font-weight:700;width:48%}
+.ms-table small{display:block;color:var(--muted);font-size:12px}
+.ms-faq{border-bottom:1px solid var(--line);padding:8px 0}
+.ms-faq summary{font-weight:700;cursor:pointer}
+.ms-faq p{margin:6px 0 0;color:var(--muted)}
+.ms-addr{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* 상품 */
+.ms-prod{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ms-prod:first-of-type{border-top:0}
+.ms-pic{flex:0 0 72px;height:72px;border-radius:14px;display:grid;place-items:center;font-size:32px;background:var(--bg)}
+.ms-pbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.ms-pbody>span{font-size:13.5px;color:var(--muted)}
+.who{font-size:11.5px;color:var(--muted)}
+.price{font-weight:800;font-size:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:42px;border-radius:12px;font-weight:800;text-decoration:none;border:0;padding:0 14px;margin-top:6px;font-size:14.5px}
+.btn.primary{background:var(--c);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--c);color:var(--c)}
+.btn.off{background:var(--bg);color:var(--muted)}
+.hint{font-size:11.5px;color:var(--muted)}
+
+/* 코스 */
+.ms-course ol{margin:8px 0 0;padding-left:20px}
+.ms-course li{margin:4px 0}
+.ms-course li.here{font-weight:800;color:var(--c)}
+
+/* 문의 */
+.ms-inq{margin-top:16px;background:var(--bg);border-radius:14px;padding:14px}
+.ms-inq h3{margin:0 0 4px;color:var(--ink)}
+.ms-inq p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.ms-inq label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.ms-inq input{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.ms-inq .btn{width:100%}
+
+.ms-foot{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 40px}
+.empty{text-align:center;padding:80px 20px;font-size:40px}
+.empty p{font-size:16px;color:var(--muted)}
+
+/* 언어 시트 */
+#sheetBg{position:fixed;inset:0;background:rgba(10,20,35,.45);display:none;z-index:30}
+#sheetBg.open{display:block}
+#sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);visibility:hidden;transition:transform .22s,visibility .22s;
+  background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));z-index:31}
+#sheet.open{transform:translate(-50%,0);visibility:visible}
+#sheet h2{margin:0 0 12px;font-size:17px}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lang-grid button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left}
+.lang-grid button[aria-current="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);font-weight:800}
+.lang-grid small{color:var(--muted);font-size:11px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40}
