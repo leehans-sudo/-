@@ -64,8 +64,8 @@
   .lp-sticky{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:90;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
     backdrop-filter:blur(8px);border-top:1px solid var(--lp-line);
-    transform:translateY(110%);transition:transform .3s var(--lp-ease)}
-  .lp-sticky.is-on{transform:none}
+    transform:translateY(110%);visibility:hidden;transition:transform .3s var(--lp-ease),visibility 0s linear .3s}
+  .lp-sticky.is-on{transform:none;visibility:visible;transition:transform .3s var(--lp-ease),visibility 0s}
   .lp-sticky a{min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:.95rem;text-decoration:none}
   .lp-sticky .tel{background:#fff;border:1.5px solid var(--lp-ink);color:var(--lp-ink)}
   .lp-sticky .kakao{background:var(--lp-kakao);color:#191600}

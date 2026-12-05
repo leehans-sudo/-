@@ -10,20 +10,27 @@
   // 1) 모바일 하단 고정 CTA 바: 히어로를 지나면 나타남
   function addStickyBar() {
     if (document.querySelector('.lp-sticky')) return;
+    var quoteHref = document.getElementById('quick-quote') ? '#quick-quote' : '/#quick-quote';
     var bar = document.createElement('nav');
     bar.className = 'lp-sticky';
     bar.setAttribute('aria-label', '빠른 상담');
     bar.innerHTML =
       '<a class="tel" href="' + TEL + '" data-lp-cta="sticky_tel">전화</a>' +
       '<a class="kakao" href="' + KAKAO + '" target="_blank" rel="noopener" data-lp-cta="sticky_kakao">카톡 상담</a>' +
-      '<a class="quote" href="#quick-quote" data-lp-cta="sticky_quote">견적 요청</a>';
+      '<a class="quote" href="' + quoteHref + '" data-lp-cta="sticky_quote">견적 요청</a>';
+    bar.inert = true; bar.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bar);
     document.body.classList.add('lp-has-sticky');
 
     var hero = document.querySelector('.conversion-hero');
     var quote = document.getElementById('quick-quote');
     var heroOut = false, quoteIn = false;
-    function sync() { bar.classList.toggle('is-on', heroOut && !quoteIn); }
+    function sync() {
+      var on = heroOut && !quoteIn;
+      bar.classList.toggle('is-on', on);
+      bar.inert = !on; // 숨겨진 동안 키보드·보조기기에서 제외
+      if (on) bar.removeAttribute('aria-hidden'); else bar.setAttribute('aria-hidden', 'true');
+    }
     if ('IntersectionObserver' in window) {
       if (hero) new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; sync(); }).observe(hero);
       else { heroOut = true; sync(); }
