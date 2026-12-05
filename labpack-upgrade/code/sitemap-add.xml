@@ -1,0 +1,4 @@
+<!-- 기존 sitemap.xml의 </urlset> 바로 앞에 추가 (새 페이지를 만든 뒤에만) -->
+<url><loc>https://labpack.net/종이-진열대-제작</loc><lastmod>2026-12-05</lastmod></url>
+<!-- 블로그 글을 개별 주소로 만들면 글마다 한 줄씩 추가 -->
+<!-- <url><loc>https://labpack.net/블로그/화장품-단상자-단가-결정-요소</loc><lastmod>YYYY-MM-DD</lastmod></url> -->
